@@ -2,36 +2,30 @@
 
 Similarityは、**安全性・速度・シンプルさを同時に高い水準へ近づける**ことを目指す、研究段階のシステムプログラミング言語です。
 
-**No GC · No Guessing · No C/C++ dependency（研究目標）**
+**No GC · No Ownership · No Compiler Guessing · No C/C++ dependency（研究目標）**
 
-- **No GC:** GCに依存せず、安全で効率的なメモリ管理を実現する。具体的な方法は研究中です。
-- **No Guessing:** コンパイラが曖昧な意味を独断で決めない。一方、宣言と確定した規則から一意に決まる型推論は認めます。
-- **No C/C++ dependency:** 言語、標準ライブラリ、将来のネイティブコード生成をC/C++に依存させない。OSのABIやブートストラップ用ツールとの関係は別に設計します。
+- GCやRust方式の所有権規則を前提とせず、安全性検査を研究します。
+- 型を明示し、コンパイラが曖昧な意味を独断で決定することを避けます。
+- 言語・標準ライブラリ・将来のネイティブコード生成をC/C++に依存させないことを目指します。OSのABIやブートストラップは別途設計します。
 
 ## 現在の状態
 
-**2026-10-24、GitHub版の古い試作コンパイラのソースコード、テスト、サンプル、ベンチマークを削除しました。**
-
-現在の`main`には、**新しいコンパイラの実装はまだありません**。以前のGo/C試作はGitの過去のコミットに残っていますが、**現行仕様でも現行実装でもありません**。古い構文や設計方針を自動的に引き継がないでください。
-
-今後は、[現在の言語設計](docs/language-design.md)と[セルフホスティング計画](docs/self-hosting.md)に基づき、必要最小限のコンパイラを新しく構築します。
+2026-12-01: 階層番号方式の言語設計とメモリ管理の基本仕様を整理しました。GitHubのmainには新コンパイラの実装はまだありません。旧試作はGit履歴に残っています。設計資料の例は実装済み・コンパイル可能であることを示しません。
 
 ## 設計と開発の資料
 
 - [ドキュメント一覧](docs/README.md)
-- [言語設計](docs/language-design.md) — 型推論、Func、until／here／asfor等の合意と未確定箇所
-- [コンパイラ実装状況](docs/compiler-status.md) — 旧試作のリセットと今後の課題
-- [セルフホスティング計画](docs/self-hosting.md) — Stage 0 → Stage 1 → Stage 2
-- [設計会議 2026-10-19](docs/meetings/2026-10-19.md)
-- [設計会議 2026-10-22](docs/meetings/2026-10-22.md)
+- [現行の言語設計](docs/language-design.md)
+- [メモリ管理・Echo安全性](docs/memory-management.md)
+- [旧資料のアーカイブ](docs/old/README.md) — 旧設計・議事録・旧実装状況・セルフホスティング計画
 
-設計資料中のコードは**仕様検討用**であり、コンパイル可能であるという意味ではありません。決定済みの項目と未確定の項目を分けて読みます。
+現在の研究箇所は解放後アクセス（PTR-010-02）の検査方式です。
 
 ## 開発拠点
 
-主要開発拠点はCodebergへ移行する方針があります: https://codeberg.org/Elestrovic
+Codeberg: https://codeberg.org/Elestrovic
 
-ここでのソース削除は**GitHubのElestrovic/Similarityのmainブランチ**のみです。Codeberg側のファイルには手を加えていません。
+この更新はGitHubのElestrovic/Similarityのみを対象とし、Codeberg側は変更していません。
 
 ## ライセンス
 
