@@ -1,6 +1,6 @@
 # Similarity メモリ管理・Echo安全性仕様
 
-更新: 2026-12-01
+更新: 2026-12-11（制御フロー構文との整合・検討順序のみ更新）
 
 状態: 基本構文および一部の意味は合意済み。アロケータ、Echoの安全性検査、性能は研究・未検証。2026-10-31の詳細な研究記録は [old/memory-management.md](old/memory-management.md)。全データ固有ID・親子ID・中央ID表を前提とする旧方式は廃止。
 
@@ -89,15 +89,18 @@ releaseは動的に確保したメモリ領域を解放する。pやq自体は�
 1: var let x(type:i32,value:10)
 1: var let p(type:pointer(i32),value:address(x))
 1: if(condit:true)
-2: var let y(type:i32,value:20)
-2: var let p(type:pointer(i32),value:address(y))
-2: print(reference(p))
+2: true
+3: var let y(type:i32,value:20)
+3: var let p(type:pointer(i32),value:address(y))
+3: print(reference(p))
 1: print(reference(p))
 ```
 
 期待結果: 20, 10。内側のpは別変数であり、外側のpを参照する別名があっても外側の値自体は変更されない。同一スコープ内で再定義された旧実体の寿命は未決定。
 
-## 7. PTR-010-02 — Use After Free【研究中・次の検討箇所】
+## 7. PTR-010-02 — Use After Free【研究中・一旦保留】
+
+[制御フロー仕様](control-flow.md)を先に固める。安全性検査の具体方式はその後に再開する。
 
 ```similarity
 1: var let p(type:pointer(i32),value:allocate(byte:4))
@@ -119,7 +122,8 @@ release後にallocateが同じアドレスを返しても、古いポインタ�
 1: var let p(type:pointer(i32),value:allocate(byte:4))
 1: var change reference(p)(value:10)
 1: if(condit:check())
-2: release(p)
+2: true
+3: release(p)
 1: print(reference(p))
 ```
 
